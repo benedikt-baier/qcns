@@ -6,4 +6,3 @@
 **/scripts/**
 native/qmath/build/
 .vscode
-*.md
