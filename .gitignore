@@ -1,7 +1,6 @@
 
 **/__pycache__/**
 **/*.log
-**/tests/**
 **/benchmarks/**
 **/scripts/**
 native/qmath/build/
