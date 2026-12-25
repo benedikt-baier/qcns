@@ -88,6 +88,31 @@ ownership, subsystem ordering, all Bell outcomes, seeded noisy end-to-end runs
 for all three router modes, and per-instance selection. No comparative performance
 benchmarks are part of these checks.
 
+### DQC backend performance benchmarks
+
+The `tp_dqc.py` and `rg_dqc.py` examples accept `--backend python|cpp`,
+`--seed`, and `--num-qubits`. Both use the selected backend for data and
+communication states and wait for confirmed Bell pairs before consuming them.
+
+Run a matched comparison from the repository root (save generated results outside
+this repository):
+
+```console
+python scripts/build_qmath_backend.py --output /mounted_data/data/dqc_run/qcns_qmath.so
+python scripts/benchmark_dqc_backends.py --qubits 4 5 6 --trials 9 --library /mounted_data/data/dqc_run/qcns_qmath.so --output /mounted_data/data/dqc_run
+```
+
+The harness records fresh setup-plus-run and run-only wall times, raw samples,
+source/library hashes, and environment metadata in `results.json`. It alternates
+backend order, pairs seeds, warms both backends, bounds numerical threads to one,
+and validates every final density matrix against the ideal circuit and its paired
+backend output. Imports, library loading, validation, and cyclic garbage
+collection are excluded. Four data qubits is the original workload; extra qubits
+are idle spectators for dense-state scaling, not additional network requests.
+This compares the selectable quantum backends within the Python simulator.
+Use `QCNS_QMATH_LIBRARY` to select an externally built library when running the
+examples directly with `--backend cpp`.
+
 ## Unified experiments and public API
 
 New applications should use explicit imports from **`qcns.api`**. This module

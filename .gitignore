@@ -3,4 +3,7 @@
 **/*.log
 **/tests/**
 **/benchmarks/**
+**/scripts/**
 native/qmath/build/
+.vscode
+*.md
